@@ -16,7 +16,7 @@ public final class Wallet {
         this.balance = openingBalance;
     }
 
-    public long balance() { return balance; }
+    public synchronized long balance() { return balance; }
 
     /** Adds amount; fails when the balance would exceed MAX_BALANCE. */
     public synchronized void credit(long amount) {
