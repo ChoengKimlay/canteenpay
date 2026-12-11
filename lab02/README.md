@@ -6,11 +6,14 @@ Pair: Choeng Kimlay (Student A, GitHub: `ChoengKimlay`), HAI Tongmeng (Student B
 
 | File | New or changed | What and why |
 |------|----------------|--------------|
-| `canteen-core/pom.xml` | changed | Added `spotbugs-maven-plugin` 4.9.8.5 (SpotBugs 4.9.8, effort `Max`, threshold `Low`, `failOnError` `false`) bound to `verify` |
+| `canteen-core/pom.xml` | changed | Added `spotbugs-maven-plugin` 4.9.8.5 (SpotBugs 4.9.8, effort `Max`, threshold `Low`, `failOnError` `false`) bound to `verify`; challenge: `spotbugs-annotations` 4.9.8 (`provided`) and `failOnError` `true` |
 | `canteen-core/src/main/java/edu/itc/canteen/core/Wallet.java` | changed (Lab-02 build, then fixed) | Replaced with Lab-02 build in Task 3; restored `synchronized` on `balance()` in Task 5 (fixes finding #2, `IS2_INCONSISTENT_SYNC`) |
 | `canteen-core/src/main/java/edu/itc/canteen/core/PurchaseService.java` | changed (Lab-02 build, then fixed) | Replaced with Lab-02 build in Task 3; restored `if (!wallet.charge(charged))` check throwing `INSUFFICIENT_BALANCE` in Task 5 (fixes missed fault at line 38) |
 | `canteen-core/src/main/java/edu/itc/canteen/core/SubsidyPolicy.java` | changed (Lab-02 build, then fixed) | Replaced with Lab-02 build in Task 3; added `meal == null ? 0 : ...` guard in Task 5 (fixes finding #1, `NP_NULL_ON_SOME_PATH`) |
 | `canteen-core/src/main/java/edu/itc/canteen/core/RefundPolicy.java` | changed (Lab-02 build, then fixed) | Replaced with Lab-02 build in Task 3; restored `final` on `LATE_FEE` in Task 5 (fixes finding #3, `MS_SHOULD_BE_FINAL`) |
+| `canteen-core/src/main/java/edu/itc/canteen/core/Card.java` | changed (challenge) | `@SuppressFBWarnings` on `verifyPin` with a justification (false alarm #6) |
+| `canteen-core/src/main/java/edu/itc/canteen/core/Settlement.java` | changed (challenge) | `Report` compact constructor stores `List.copyOf(stalls)` (smells #4, #5) |
+| `canteen-core/src/test/java/edu/itc/canteen/core/WalletVisibilityTest.java` | new (challenge) | Kiosk, app and reader threads on one wallet, 200 repetitions |
 | `canteen-core/src/test/java/edu/itc/canteen/core/WalletTest.java` | changed | Kept all 5 Lab-01 tests and added the 4 Task 5 boundary/invariant tests |
 | `canteen-core/src/test/java/edu/itc/canteen/core/CardTest.java` | new | Added 4 tests verifying PIN lockout, counter reset, blocked-card rejection/unblock, and expiry without counting an attempt |
 | `canteen-core/src/test/java/edu/itc/canteen/core/PurchaseServiceTest.java` | new | Added 4 tests verifying insufficient balance rejection, meal-less basket subsidy, empty/null basket rejection, and daily-limit check order |
@@ -23,14 +26,15 @@ Pair: Choeng Kimlay (Student A, GitHub: `ChoengKimlay`), HAI Tongmeng (Student B
 
 ## Lab-01 code reused unchanged
 
-- **17 of 21 production classes** in `canteen-core/src/main/java/edu/itc/canteen/core/`: `AcademicCalendar`, `Card`, `CardNumber`, `CardState`, `CardType`, `Category`, `Channel`, `DailyLedger`, `DailyLimitPolicy`, `Item`, `Menu`, `PurchaseRejectedException`, `Receipt`, `RefundService`, `Settlement`, `TopUpPolicy`, and `Transaction`.
-- **4 Lab-01 test classes** (`ProjectSmokeTest`, `SettlementImpactTest`, `SubsidyPolicyTest`, `TopUpPolicyTest` — 22 tests) plus the **5 existing Lab-01 tests** in `WalletTest` (27 Lab-01 tests reused unchanged; total suite is now 39 tests).
+- **15 of 21 production classes** in `canteen-core/src/main/java/edu/itc/canteen/core/`: `AcademicCalendar`, `CardNumber`, `CardState`, `CardType`, `Category`, `Channel`, `DailyLedger`, `DailyLimitPolicy`, `Item`, `Menu`, `PurchaseRejectedException`, `Receipt`, `RefundService`, `TopUpPolicy`, and `Transaction`. `Card` and `Settlement` were unchanged until the challenge.
+- **4 Lab-01 test classes** (`ProjectSmokeTest`, `SettlementImpactTest`, `SubsidyPolicyTest`, `TopUpPolicyTest` — 22 tests) plus the **5 existing Lab-01 tests** in `WalletTest` (27 Lab-01 tests reused unchanged; total suite is 39 tests after Task 5 and 239 with the challenge's `WalletVisibilityTest`).
 
 ## Change log
 
 | Lab | Date | Summary |
 |-----|------|---------|
 | `lab-02` | 2026-12-11 | SpotBugs added, 3 faults and 1 smell fixed, 12 tests added (`mvn verify`: 39 tests, 0 failures, 3 baseline SpotBugs warnings) |
+| `lab-02` challenge | 2026-12-11 | `@CheckReturnValue` on `Wallet.charge`, justified suppression, defensive copy in `Settlement.Report`, `failOnError` `true`, `WalletVisibilityTest` (`mvn verify`: 239 tests, 0 failures, 0 SpotBugs warnings) |
 
 ## Who did what
 
@@ -41,4 +45,5 @@ Pair: Choeng Kimlay (Student A, GitHub: `ChoengKimlay`), HAI Tongmeng (Student B
 | Task 3: SpotBugs setup, Lab-02 build, findings (`pom.xml`, 4 core classes, `lab02/spotbugs-findings.md`) | A: Choeng Kimlay | `9d0efac` |
 | Task 4: The six principles (`lab02/principles.md`) | B: HAI Tongmeng | `3b92c1b` |
 | Task 5: Tests and fixes (`WalletTest`, `CardTest`, `PurchaseServiceTest`, 4 core fixes) | A: Choeng Kimlay | `99466df` |
-| Task 5: Analysis and README (`lab02/analysis.md`, `lab02/README.md`) | B: HAI Tongmeng | this commit |
+| Task 5: Analysis and README (`lab02/analysis.md`, `lab02/README.md`) | B: HAI Tongmeng | `85c44ba` |
+| Challenge: annotation, suppression, defensive copy, `failOnError`, `WalletVisibilityTest`, section of `lab02/analysis.md` and README rows | A: Choeng Kimlay | this commit |

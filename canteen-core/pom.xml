@@ -39,6 +39,12 @@
       <version>${assertj.version}</version>
       <scope>test</scope>
     </dependency>
+    <dependency>
+      <groupId>com.github.spotbugs</groupId>
+      <artifactId>spotbugs-annotations</artifactId>
+      <version>4.9.8</version>
+      <scope>provided</scope>
+    </dependency>
   </dependencies>
 
   <build>
@@ -75,7 +81,7 @@
         <configuration>
           <effort>Max</effort>
           <threshold>Low</threshold>
-          <failOnError>false</failOnError>
+          <failOnError>true</failOnError>
           <xmlOutput>true</xmlOutput>
           <htmlOutput>true</htmlOutput>
         </configuration>

@@ -15,7 +15,11 @@ public final class Settlement {
     public record StallLine(String stallId, long sales, long subsidyOwed, long refunds, long payout) {}
 
     public record Report(List<StallLine> stalls, long topUpsPaid, long fees, long topUpsCredited,
-                         long purchasesCharged, long subsidiesOwed, long refunds, long expectedBalanceChange) {}
+                         long purchasesCharged, long subsidiesOwed, long refunds, long expectedBalanceChange) {
+        public Report {
+            stalls = List.copyOf(stalls);
+        }
+    }
 
     private Settlement() {}
 
