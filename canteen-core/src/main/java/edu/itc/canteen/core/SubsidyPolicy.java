@@ -30,9 +30,10 @@ public final class SubsidyPolicy {
         if (!calendar.isTeachingDay(local.toLocalDate())) return 0;
         LocalTime t = local.toLocalTime();
         if (t.isBefore(LUNCH_START) || !t.isBefore(LUNCH_END)) return 0;
+        Item meal = null;
         for (Item item : items) {
-            if (item.category() == Category.MEAL) return Math.min(item.price(), SUBSIDY_CAP);
+            if (item.category() == Category.MEAL) { meal = item; break; }
         }
-        return 0;
+        return Math.min(meal.price(), SUBSIDY_CAP);
     }
 }
